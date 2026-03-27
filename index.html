@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>POC — Caminho da Sustentabilidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--g:#39FF14;--gdim:rgba(57,255,20,0.10);--gborder:rgba(57,255,20,0.25);
+  --green:#34B233;--w:#fff;--w70:rgba(255,255,255,.70);--w40:rgba(255,255,255,.40);
+  --w20:rgba(255,255,255,.20);--w10:rgba(255,255,255,.10);--border:rgba(255,255,255,.08);
+  --bbg:#0d1117;--bsurf:#161b22;--bsurf2:#1c2128;--bborder:#21262d;--bborder2:#30363d;
+  --bgreen:#289f73;--btext:#e6edf3;--bmuted:#7d8590;
+}
+html{background:#0d1117}
+body{font-family:'Outfit',sans-serif;background:#0d1117;color:#fff;-webkit-font-smoothing:antialiased}
+
+/* PAGE */
+.page{width:1100px;min-height:778px;margin:0 auto 3px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.page.bko{background:var(--bbg)}
+.page::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.25;pointer-events:none;z-index:100}
+.pi{flex:1;padding:50px 64px 32px;display:flex;flex-direction:column;position:relative;z-index:1}
+.pf{padding:13px 64px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);position:relative;z-index:1}
+.page.bko .pf{border-top-color:var(--bborder)}
+.pf-left{font-size:10px;color:var(--w20);letter-spacing:2.5px;text-transform:uppercase;font-weight:600}
+.pf-right{font-size:10px;color:var(--w20);letter-spacing:1px;font-weight:600}
+
+/* TYPOGRAPHY */
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--g);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--g);flex-shrink:0}
+h1.ct{font-size:64px;font-weight:900;line-height:.95;letter-spacing:-3px;color:#fff}
+h1.ct .g{color:var(--g)}
+h2.ph{font-size:38px;font-weight:900;line-height:1;letter-spacing:-1.5px;color:#fff;margin-bottom:6px}
+h2.ph .g{color:var(--g)}
+h3.sh{font-size:22px;font-weight:800;letter-spacing:-.8px;color:#fff;margin-bottom:6px}
+h3.sh .g{color:var(--g)}
+p.lead{font-size:14px;color:var(--w70);line-height:1.7;max-width:620px}
+p.lead strong{color:#fff;font-weight:600}
+p.body{font-size:13px;color:var(--w70);line-height:1.7}
+p.body strong{color:#fff;font-weight:600}
+.clbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--w40);margin-bottom:4px}
+
+/* LAYOUT */
+.split{display:flex;gap:48px;align-items:flex-start;flex:1}
+.col{flex:1;display:flex;flex-direction:column}
+.phones{display:flex;gap:16px;align-items:flex-start}
+.pw{display:flex;flex-direction:column;align-items:center}
+.slbl{margin-top:8px;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--w20);text-align:center}
+
+/* DECORATIVE */
+hr.rule{border:none;border-top:1px solid var(--border);margin:18px 0}
+.gline{width:36px;height:2px;background:var(--g);margin-bottom:16px}
+.tag-g{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:var(--gdim);color:var(--g);border:1px solid var(--gborder)}
+.tag-w{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:var(--w10);color:var(--w40);border:1px solid var(--border)}
+
+.nbadge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.nb-d{background:var(--gdim);color:var(--g);border:1px solid var(--gborder)}
+.nb-a{background:var(--g);color:#000}
+.nb-l{background:var(--w10);color:var(--w40);border:1px solid var(--border)}
+
+.callout{background:var(--gdim);border:1px solid var(--gborder);border-radius:10px;padding:14px 18px}
+.callout-t{font-size:12px;font-weight:700;color:var(--g);margin-bottom:4px}
+.callout-b{font-size:12px;color:var(--w70);line-height:1.6}
+.callout-b strong{color:#fff}
+
+.info-row{display:flex;flex-direction:column;gap:10px}
+.iitem{display:flex;gap:12px;align-items:flex-start}
+.iicon{font-size:15px;flex-shrink:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.08);border-radius:8px;margin-top:1px}
+.icontent{flex:1}
+.ititle{font-size:13px;font-weight:700;color:#fff;margin-bottom:2px}
+.idesc{font-size:12px;color:var(--w40);line-height:1.5}
+
+/* SECTION DIVIDER PAGE */
+.sdiv{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;gap:14px;position:relative}
+.sdiv-num{font-size:180px;font-weight:900;color:rgba(57,255,20,0.04);line-height:1;position:absolute;user-select:none;pointer-events:none}
+
+/* ============ PHONE MOCKUP ============ */
+.phone{width:192px;background:#fff;border-radius:30px;padding:7px;box-shadow:0 32px 72px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.05);flex-shrink:0}
+.pscreen{background:#fff;border-radius:24px;overflow:hidden;height:398px;display:flex;flex-direction:column}
+.psb{padding:9px 16px 0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.psb-t{font-size:10px;font-weight:700;color:#111;font-family:'Outfit',sans-serif}
+.psb-i{font-size:8px;color:#333}
+
+/* green card inside phone */
+.pgc{margin:8px 10px 6px;background:linear-gradient(135deg,#1a7a2a 0%,#34B233 55%,#4ddd20 100%);border-radius:12px;padding:12px;position:relative;overflow:hidden;flex-shrink:0}
+.pgc-ey{font-size:7px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:3px;font-family:'Outfit',sans-serif}
+.pgc-t{font-size:11px;font-weight:900;color:#fff;line-height:1.3;font-family:'Outfit',sans-serif;letter-spacing:-.2px}
+.pgc-t .big{font-size:18px}
+
+/* progress card */
+.ppc{margin:6px 10px 5px;background:linear-gradient(135deg,#1a7a2a 0%,#34B233 55%,#4ddd20 100%);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;position:relative;overflow:hidden;flex-shrink:0}
+.ppc-info{flex:1}
+.ppc-ey{font-size:7px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:2px;font-family:'Outfit',sans-serif}
+.ppc-t{font-size:10px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:6px;font-family:'Outfit',sans-serif}
+.ppc-br{display:flex;align-items:center;gap:5px}
+.ppc-bar{flex:1;height:3px;background:rgba(0,0,0,.2);border-radius:999px;overflow:hidden}
+.ppc-fill{height:100%;background:rgba(255,255,255,.9);border-radius:999px}
+.ppc-pct{font-size:9px;font-weight:800;color:#fff;font-family:'Outfit',sans-serif}
+.ppc-trophy{font-size:26px;flex-shrink:0}
+
+/* phone header */
+.phdr{display:flex;align-items:center;justify-content:space-between;padding:5px 10px 4px;flex-shrink:0}
+.phdr-btn{width:22px;height:22px;border-radius:50%;background:#ebebed;display:flex;align-items:center;justify-content:center;font-size:11px;color:#333;font-family:'Outfit',sans-serif}
+.phdr-t{font-size:11px;font-weight:800;color:#111;font-family:'Outfit',sans-serif}
+
+/* segment inside phone */
+.pseg{margin:8px 10px 6px;background:#f0f0f0;border-radius:9px;padding:2px;display:flex;gap:2px;flex-shrink:0}
+.pseg-b{flex:1;padding:5px 4px;border-radius:7px;font-size:7.5px;font-weight:600;text-align:center;color:#888;line-height:1.2;font-family:'Outfit',sans-serif}
+.pseg-b.act{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.1);font-weight:700}
+
+/* body text inside phone */
+.pbody{padding:0 10px 5px;font-size:8px;color:#333;line-height:1.4;font-family:'Outfit',sans-serif;flex-shrink:0}
+
+/* rules box */
+.prules{margin:0 10px 5px;background:#f7f7f9;border-radius:9px;padding:7px 9px;border:1px solid #ebebeb;flex-shrink:0}
+.prules-t{font-size:7.5px;color:#444;line-height:1.6;font-family:'Outfit',sans-serif}
+
+/* checkbox */
+.pchk{display:flex;align-items:center;gap:6px;padding:4px 10px;flex-shrink:0}
+.pchk-box{width:12px;height:12px;border-radius:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.pchk-box.off{border:1.5px solid #ccc}
+.pchk-box.on{background:#34B233}
+.pchk-t{font-size:8px;color:#444;font-family:'Outfit',sans-serif;line-height:1.3}
+
+/* CTA button */
+.pbtn{margin:4px 10px;padding:9px;border-radius:11px;font-size:10px;font-weight:700;text-align:center;color:#fff;flex-shrink:0;font-family:'Outfit',sans-serif}
+.pbtn.g{background:#34B233;box-shadow:0 5px 14px rgba(52,178,51,.35)}
+.pbtn.dis{background:#ccc;opacity:.7}
+
+/* step list */
+.psteps{overflow:hidden;padding:0 0 4px;display:flex;flex-direction:column;gap:3px}
+.psc{background:#fff;border-radius:11px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05);margin:0 10px;flex-shrink:0}
+.psc.act{border:1.5px solid rgba(52,178,51,.28);box-shadow:0 2px 8px rgba(52,178,51,.12)}
+.psr{display:flex;align-items:center;gap:5px;padding:8px 8px}
+.psi{font-size:14px;width:20px;text-align:center;flex-shrink:0}
+.psinfo{flex:1}
+.pstag{font-size:7px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#ccc;font-family:'Outfit',sans-serif}
+.pstag.a{color:#34B233}
+.pstag.d{color:#34B233}
+.psname{font-size:9px;font-weight:700;color:#111;font-family:'Outfit',sans-serif}
+.psname.l{color:#ccc}
+.psname.done{color:#34B233}
+.psarr{font-size:10px;color:#ccc}
+
+/* video player */
+.pvid{margin:0 10px 5px;border-radius:10px;overflow:hidden;flex-shrink:0}
+.pvt{background:linear-gradient(160deg,#0d0d0d 0%,#1a1a1a 60%);height:70px;display:flex;align-items:center;justify-content:center;position:relative}
+.pvt-brand{position:absolute;bottom:6px;left:10px;font-size:9px;font-weight:800;color:#fff;font-family:'Outfit',sans-serif}
+.pvplay{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px}
+.pvctrl{background:#1c1c1e;padding:5px 8px 7px}
+.pvscrub{height:2px;background:rgba(255,255,255,.12);border-radius:2px;margin-bottom:4px}
+.pvscrub-fill{height:100%;background:#39FF14;border-radius:2px}
+.pvtime{font-size:7px;color:rgba(255,255,255,.4);font-family:'Outfit',sans-serif}
+
+/* modal header inside phone */
+.pmhdr{display:flex;align-items:center;padding:6px 10px 4px;border-bottom:1px solid #f0f0f2;flex-shrink:0}
+.pmback{font-size:10px;font-weight:700;color:#34B233;font-family:'Outfit',sans-serif}
+
+/* cashback screen */
+.pcashback{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#061a09 0%,#0d2e10 100%);padding:14px;gap:5px}
+.pcashback-trophy{font-size:34px}
+.pcashback-title{font-size:10px;font-weight:900;color:#fff;text-align:center;font-family:'Outfit',sans-serif}
+.pcashback-pct{font-size:42px;font-weight:900;color:#39FF14;font-family:'Outfit',sans-serif;letter-spacing:-2px;line-height:1}
+.pcashback-sub{font-size:7.5px;color:rgba(255,255,255,.45);text-align:center;font-family:'Outfit',sans-serif;line-height:1.5}
+.pcashback-note{background:rgba(57,255,20,.12);border:1px solid rgba(57,255,20,.25);border-radius:7px;padding:5px 8px;font-size:7.5px;color:#39FF14;text-align:center;font-family:'Outfit',sans-serif;line-height:1.5}
+
+/* ============ BKO MOCK ============ */
+.bko-mock{background:var(--bbg);border:1px solid var(--bborder);border-radius:10px;overflow:hidden;font-family:'Inter',sans-serif}
+.bbc{padding:7px 14px;font-size:10px;color:var(--bmuted);border-bottom:1px solid var(--bborder);display:flex;align-items:center;gap:5px}
+.btabs{display:flex;align-items:center;padding:0 14px;border-bottom:1px solid var(--bborder);background:var(--bsurf);overflow:hidden}
+.btab{padding:7px 10px;font-size:9px;color:var(--bmuted);white-space:nowrap;border-bottom:2px solid transparent}
+.btab.act{color:var(--bgreen);border-bottom-color:var(--bgreen);font-weight:600}
+.bbody{padding:14px}
+.btitle{font-size:14px;font-weight:600;color:var(--btext);margin-bottom:2px}
+.bsub{font-size:10px;color:var(--bmuted);margin-bottom:10px}
+
+/* cashback hero */
+.bhero{background:var(--bsurf);border:1px solid var(--bborder);border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.bhero-bar{flex:1}
+.bhero-lbl{font-size:10px;color:var(--bmuted);font-weight:600;margin-bottom:6px}
+.bhero-track{height:6px;background:var(--bborder2);border-radius:999px;overflow:hidden}
+.bhero-fill{height:100%;background:var(--bgreen);border-radius:999px}
+.bhero-pct{font-size:26px;font-weight:700;color:var(--bgreen);flex-shrink:0}
+
+/* segment + invite row */
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.bseg{display:inline-flex;background:var(--bsurf2);border:1px solid var(--bborder2);border-radius:7px;padding:2px;gap:2px}
+.bsegb{padding:4px 12px;font-size:10px;font-weight:500;color:var(--bmuted);border-radius:5px;white-space:nowrap}
+.bsegb.act{background:var(--bsurf);border:1px solid var(--bborder2);color:var(--btext)}
+.bbtn-invite{display:inline-flex;align-items:center;gap:4px;background:transparent;border:1px solid rgba(40,159,115,.35);color:var(--bgreen);font-size:10px;font-weight:500;padding:5px 10px;border-radius:7px;white-space:nowrap}
+
+/* etapas */
+.betapas{border:1px solid var(--bborder);border-radius:8px;overflow:hidden}
+.betapa{background:var(--bsurf);border-bottom:1px solid var(--bborder)}
+.betapa:last-child{border-bottom:none}
+.betapa.cur{border-left:3px solid var(--bgreen)}
+.betapa.lk{opacity:.55}
+.berow{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.benum{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.benum.d{background:rgba(40,159,115,.12);color:var(--bgreen);border:1px solid rgba(40,159,115,.35)}
+.benum.c{background:rgba(40,159,115,.12);color:var(--bgreen);border:1px solid var(--bgreen)}
+.benum.l{background:var(--bsurf2);color:var(--bmuted);border:1px solid var(--bborder2)}
+.beinfo{flex:1}
+.bestep{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--bmuted)}
+.bename{font-size:12px;font-weight:500;color:var(--btext)}
+.beright{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.bestxt{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--bmuted);font-weight:500}
+.bestxt.done{color:var(--bgreen)}
+.bestxt.enviada{color:#c06010}
+.bedot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.bechev{font-size:9px;color:var(--bmuted)}
+
+/* expanded detail */
+.bedetail{padding:0 14px 10px;border-top:1px solid var(--bborder2)}
+.bibar{display:flex;background:var(--bsurf2);border:1px solid var(--bborder2);border-radius:7px;overflow:hidden;margin-top:10px}
+.biitem{flex:1;padding:7px 10px;display:flex;flex-direction:column;gap:2px}
+.biitem+.biitem{border-left:1px solid var(--bborder2)}
+.bilbl{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--bmuted)}
+.bival{font-size:10px;font-weight:500;color:var(--btext)}
+.bival.m{color:var(--bmuted);font-style:italic}
+.bival.g{color:var(--bgreen)}
+.bcanal{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;border:1px solid}
+.bc-wpp{background:rgba(37,211,102,.10);color:#25D366;border-color:rgba(37,211,102,.35)}
+.bc-igc{background:rgba(40,159,115,.10);color:#289f73;border-color:rgba(40,159,115,.35)}
+.bactions{display:flex;justify-content:flex-end;gap:6px;margin-top:7px}
+.bbtn-ok{display:inline-flex;align-items:center;gap:4px;background:var(--bgreen);border:1px solid var(--bgreen);color:#fff;font-size:10px;font-weight:500;padding:5px 12px;border-radius:5px}
+.bbtn-done{background:rgba(40,159,115,.10);border:1px solid rgba(40,159,115,.35);color:var(--bgreen);font-size:10px;font-weight:500;padding:5px 12px;border-radius:5px}
+.bsec-lbl{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--bmuted);padding:0 2px 6px 2px;margin-top:10px}
+
+/* BKO modal convite */
+.bmodal{background:var(--bsurf);border:1px solid var(--bborder2);border-radius:10px;padding:18px;max-width:340px}
+.bmodal-t{font-size:13px;font-weight:600;color:var(--btext);margin-bottom:3px}
+.bmodal-sub{font-size:10px;color:var(--bmuted);margin-bottom:12px}
+.bmodal-phone{display:flex;align-items:center;gap:7px;background:var(--bsurf2);border:1px solid var(--bborder2);border-radius:7px;padding:7px 10px;margin-bottom:10px}
+.bmodal-plbl{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--bmuted);white-space:nowrap}
+.bmodal-pval{font-size:11px;font-weight:500;color:var(--btext);flex:1}
+.bmodal-edit{color:var(--bgreen);font-size:9px}
+.bmodal-prev{background:var(--bsurf2);border:1px solid var(--bborder2);border-radius:7px;padding:10px 12px;font-size:10px;color:#9198a1;line-height:1.6;margin-bottom:12px;white-space:pre-wrap}
+.bmodal-footer{display:flex;justify-content:flex-end;gap:6px}
+.bmodal-cancel{background:transparent;border:1px solid var(--bborder2);color:var(--bmuted);font-size:10px;font-weight:500;padding:5px 12px;border-radius:5px}
+.bmodal-send{display:inline-flex;align-items:center;gap:4px;background:var(--bgreen);border:1px solid var(--bgreen);color:#fff;font-size:10px;font-weight:500;padding:5px 12px;border-radius:5px}
+
+/* COMPARISON TABLE */
+.ctable{border:1px solid var(--border);border-radius:10px;overflow:hidden;width:100%}
+.crow{display:grid;grid-template-columns:170px 1fr 1fr;border-bottom:1px solid var(--border)}
+.crow:last-child{border-bottom:none}
+.cc{padding:10px 16px;font-size:12px;border-right:1px solid var(--border)}
+.cc:last-child{border-right:none}
+.cc.hdr{background:var(--w10);font-weight:700;color:#fff;font-size:12px}
+.cc.lbl{color:var(--w40);font-size:11px}
+.cc.val{color:var(--w70);font-size:11px}
+.cc.vg{color:var(--g);font-size:11px;font-weight:600}
+
+/* FLOW DIAGRAM */
+.flow{display:flex;align-items:center;gap:0;width:100%}
+.fnode{flex:1;background:var(--w10);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;position:relative}
+.fnode.g{background:var(--gdim);border-color:var(--gborder)}
+.fnode-ico{font-size:22px;margin-bottom:6px}
+.fnode-t{font-size:12px;font-weight:700;color:#fff;margin-bottom:2px}
+.fnode-sub{font-size:10px;color:var(--w40);line-height:1.4}
+.farrow{font-size:18px;color:var(--w20);padding:0 6px;flex-shrink:0}
+
+/* STATUS STEPS */
+.ssteps{display:flex;flex-direction:column;gap:10px}
+.sstep{display:flex;align-items:flex-start;gap:14px}
+.sstep-content{flex:1}
+.sstep-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:2px}
+.sstep-desc{font-size:12px;color:var(--w40);line-height:1.5}
+
+@media print{
+  html{background:#050505}
+  body{background:#050505}
+  .page{page-break-after:always}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 1 — CAPA
+═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pi" style="justify-content:center;gap:0">
+    <!-- ambient glow -->
+    <div style="position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(57,255,20,0.05) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none"></div>
+
+    <div style="margin-bottom:32px">
+      <div class="eyebrow" style="justify-content:flex-start">PROVA DE CONCEITO · 2026</div>
+    </div>
+
+    <h1 class="ct" style="margin-bottom:12px">
+      Caminho da<br><span class="g">Sustentabilidade</span>
+    </h1>
+    <p style="font-size:22px;font-weight:300;color:var(--w40);letter-spacing:-.5px;margin-bottom:36px">no BKO e no iGreen Club</p>
+
+    <div style="width:40px;height:2px;background:var(--g);margin-bottom:36px"></div>
+
+    <p class="lead" style="margin-bottom:40px">
+      Programa de engajamento pós-vendas gamificado que guia o cliente por <strong>5 etapas</strong> de educação e onboarding, garantindo <strong>30% de cashback</strong> no primeiro boleto iGreen.
+    </p>
+
+    <div style="display:flex;gap:32px;align-items:center">
+      <div>
+        <div class="clbl" style="margin-bottom:2px">Elaborado por</div>
+        <div style="font-size:18px;font-weight:700;color:#fff;letter-spacing:-.3px">Emanuel</div>
+      </div>
+      <div style="width:1px;height:36px;background:var(--border)"></div>
+      <div>
+        <div class="clbl" style="margin-bottom:2px">Projeto</div>
+        <div style="font-size:18px;font-weight:700;color:#fff;letter-spacing:-.3px">iGreen Energy</div>
+      </div>
+      <div style="width:1px;height:36px;background:var(--border)"></div>
+      <div>
+        <div class="clbl" style="margin-bottom:2px">Data</div>
+        <div style="font-size:18px;font-weight:700;color:#fff;letter-spacing:-.3px">Março 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf">
+    <span class="pf-left">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right">01</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 2 — VISÃO GERAL
+═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pi">
+    <div class="eyebrow">Visão Geral</div>
+    <h2 class="ph" style="margin-bottom:10px">O que é o <span class="g">Caminho</span>?</h2>
+    <p class="lead" style="margin-bottom:28px">
+      O Caminho da Sustentabilidade é uma jornada gamificada de <strong>5 etapas</strong> enviada ao cliente após a ativação. Ao concluir todas as etapas — pelo <strong>iGreen Club</strong> (app) ou via <strong>WhatsApp BOT</strong> — ele garante <strong>30% de cashback</strong> no primeiro boleto.
+    </p>
+
+    <div class="split">
+      <div class="col">
+        <h3 class="sh" style="margin-bottom:14px">As 5 Etapas</h3>
+        <div class="ssteps">
+          <div class="sstep">
+            <div class="nbadge nb-a">1</div>
+            <div class="sstep-content">
+              <div class="sstep-title">iGreen Club</div>
+              <div class="sstep-desc">Cliente acessa o app pela primeira vez e assiste ao vídeo de boas-vindas</div>
+            </div>
+          </div>
+          <div class="sstep">
+            <div class="nbadge nb-l">2</div>
+            <div class="sstep-content">
+              <div class="sstep-title">Troca de Titularidade</div>
+              <div class="sstep-desc">Cliente entende e confirma o processo de troca de titular da conta de energia</div>
+            </div>
+          </div>
+          <div class="sstep">
+            <div class="nbadge nb-l">3</div>
+            <div class="sstep-content">
+              <div class="sstep-title">Boleto Único</div>
+              <div class="sstep-desc">Explicação sobre o modelo de cobrança com boleto único iGreen</div>
+            </div>
+          </div>
+          <div class="sstep">
+            <div class="nbadge nb-l">4</div>
+            <div class="sstep-content">
+              <div class="sstep-title">Cashback</div>
+              <div class="sstep-desc">Cliente entende como funciona o benefício de cashback e como será aplicado</div>
+            </div>
+          </div>
+          <div class="sstep">
+            <div class="nbadge nb-l">5</div>
+            <div class="sstep-content">
+              <div class="sstep-title">1º Boleto com Desconto</div>
+              <div class="sstep-desc">Confirmação de que o cashback de 30% será aplicado no primeiro boleto gerado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col" style="gap:14px">
+        <h3 class="sh" style="margin-bottom:14px">Como Funciona?</h3>
+
+        <div class="callout" style="margin-bottom:12px">
+          <div class="callout-t">2 canais disponíveis</div>
+          <div class="callout-b"><strong>iGreen Club (app):</strong> o cliente realiza cada etapa pelo aplicativo, assistindo a vídeos educativos e confirmando cada fase.<br><br><strong>WhatsApp BOT:</strong> o BOT guia o cliente pela jornada via chat. Ao concluir a última etapa, o sistema linka automaticamente ao BKO.</div>
+        </div>
+
+        <div class="callout" style="background:rgba(255,255,255,0.04);border-color:var(--border)">
+          <div class="callout-t" style="color:#fff">Cashback de 30%</div>
+          <div class="callout-b">O cashback <strong>só é liberado</strong> quando o valor do primeiro boleto for conhecido (gerado pela distribuidora). Não é aplicado imediatamente ao concluir as etapas — aguarda a emissão do 1º boleto para calcular os 30%.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf">
+    <span class="pf-left">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right">02</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 3 — SECTION DIVIDER: iGREEN CLUB
+═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pi">
+    <div class="sdiv">
+      <div class="sdiv-num">01</div>
+      <div class="tag-g" style="margin-bottom:8px">Parte 01</div>
+      <h2 class="ph" style="font-size:52px;letter-spacing:-2.5px">iGreen Club<br><span class="g">Aplicativo</span></h2>
+      <p class="lead" style="max-width:480px;margin-top:8px">Telas do aplicativo iGreen Club mostrando a jornada do cliente pelo Caminho da Sustentabilidade, do convite até o cashback liberado.</p>
+    </div>
+  </div>
+  <div class="pf">
+    <span class="pf-left">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right">03</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 4 — TELAS 1 & 2: CONVITE + REGRAS
+═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pi">
+    <div class="eyebrow">iGreen Club — App</div>
+    <h2 class="ph" style="margin-bottom:24px">Telas 1 & 2 — <span class="g">Convite e Regras</span></h2>
+    <div class="split">
+
+      <!-- PHONES -->
+      <div class="phones" style="align-items:flex-start;flex-shrink:0">
+
+        <!-- TELA 1 — Convite -->
+        <div class="pw">
+          <div class="phone">
+            <div class="pscreen">
+              <div class="psb"><span class="psb-t">9:41</span><span class="psb-i">●●● WiFi 🔋</span></div>
+              <div class="pseg">
+                <div class="pseg-b act">Caminho da<br>Sustentabilidade</div>
+                <div class="pseg-b">Jornada da<br>Sustentabilidade</div>
+              </div>
+              <div class="pgc">
+                <div class="pgc-ey">iGreen</div>
+                <div class="pgc-t">Quer ganhar até <span class="big">30%</span> de cashback no seu primeiro boleto?</div>
+              </div>
+              <div class="pbody">Entre no Caminho da Sustentabilidade, complete as etapas e garanta cashback no seu primeiro boleto iGreen.</div>
+              <div class="pbtn g">Começar agora &nbsp;›</div>
+            </div>
+          </div>
+          <div class="slbl">Tela 1 — Convite</div>
+        </div>
+
+        <!-- TELA 2 — Regras bloqueado -->
+        <div class="pw">
+          <div class="phone">
+            <div class="pscreen">
+              <div class="psb"><span class="psb-t">9:41</span><span class="psb-i">●●● WiFi 🔋</span></div>
+              <div class="pseg">
+                <div class="pseg-b act">Caminho da<br>Sustentabilidade</div>
+                <div class="pseg-b">Jornada da<br>Sustentabilidade</div>
+              </div>
+              <div class="pgc">
+                <div class="pgc-ey">iGreen</div>
+                <div class="pgc-t">Regras do Caminho da Sustentabilidade</div>
+              </div>
+              <div class="prules">
+                <div class="prules-t">1. Conclua as 5 etapas para liberar seu cashback de 30%.<br>2. A próxima etapa só será liberada após assistir ao vídeo.<br>3. O cashback de 30% vale somente no primeiro boleto.</div>
+              </div>
+              <div class="pchk">
+                <div class="pchk-box off"></div>
+                <div class="pchk-t">Li e aceito as regras do Caminho da Sustentabilidade</div>
+              </div>
+              <div class="pbtn dis">Aceitar e continuar &nbsp;›</div>
+            </div>
+          </div>
+          <div class="slbl">Tela 2 — Regras</div>
+        </div>
+      </div>
+
+      <!-- EXPLANATION -->
+      <div class="col" style="gap:20px">
+
+        <div>
+          <div class="clbl" style="margin-bottom:8px">Tela 1 — Convite</div>
+          <div class="info-row">
+            <div class="iitem"><div class="iicon">📱</div><div class="icontent"><div class="ititle">Apresentação da oferta</div><div class="idesc">O cliente visualiza o card verde com a proposta de 30% de cashback. Essa tela aparece ao acessar a seção "Caminho da Sustentabilidade" no app.</div></div></div>
+            <div class="iitem"><div class="iicon">▶</div><div class="icontent"><div class="ititle">Botão "Começar agora"</div><div class="idesc">Ao clicar, o cliente é direcionado para as regras do programa antes de iniciar a jornada.</div></div></div>
+          </div>
+        </div>
+
+        <hr class="rule"/>
+
+        <div>
+          <div class="clbl" style="margin-bottom:8px">Tela 2 — Regras (bloqueado)</div>
+          <div class="info-row">
+            <div class="iitem"><div class="iicon">📋</div><div class="icontent"><div class="ititle">Exibição das regras</div><div class="idesc">3 regras são apresentadas: conclua 5 etapas, assista ao vídeo para avançar, cashback vale apenas no 1° boleto.</div></div></div>
+            <div class="iitem"><div class="iicon">☐</div><div class="icontent"><div class="ititle">Checkbox obrigatório</div><div class="idesc">O botão "Aceitar e continuar" fica <strong>cinza e bloqueado</strong> enquanto o checkbox não for marcado. O cliente é obrigado a confirmar que leu as regras.</div></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="pf">
+    <span class="pf-left">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right">04</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 5 — TELAS 3 & 4: ACEITE + ETAPAS
+═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pi">
+    <div class="eyebrow">iGreen Club — App</div>
+    <h2 class="ph" style="margin-bottom:24px">Telas 3 & 4 — <span class="g">Aceite e Etapas</span></h2>
+    <div class="split">
+
+      <div class="phones" style="align-items:flex-start;flex-shrink:0">
+
+        <!-- TELA 3 — Regras aceitas -->
+        <div class="pw">
+          <div class="phone">
+            <div class="pscreen">
+              <div class="psb"><span class="psb-t">9:41</span><span class="psb-i">●●● WiFi 🔋</span></div>
+              <div class="pseg">
+                <div class="pseg-b act">Caminho da<br>Sustentabilidade</div>
+                <div class="pseg-b">Jornada da<br>Sustentabilidade</div>
+              </div>
+              <div class="pgc">
+                <div class="pgc-ey">iGreen</div>
+                <div class="pgc-t">Regras do Caminho da Sustentabilidade</div>
+              </div>
+              <div class="prules">
+                <div class="prules-t">1. Conclua as 5 etapas para liberar seu cashback de 30%.<br>2. A próxima etapa só será liberada após assistir ao vídeo.<br>3. O cashback de 30% vale somente no primeiro boleto.</div>
+              </div>
+              <div class="pchk">
+                <div class="pchk-box on"><span style="color:#fff;font-size:9px;font-weight:900">✓</span></div>
+                <div class="pchk-t">Li e aceito as regras do Caminho da Sustentabilidade</div>
+              </div>
+              <div class="pbtn g">Aceitar e continuar &nbsp;›</div>
+            </div>
+          </div>
+          <div class="slbl">Tela 3 — Aceite</div>
+        </div>
+
+        <!-- TELA 4 — Etapas gamificadas -->
+        <div class="pw">
+          <div class="phone">
+            <div class="pscreen" style="background:#f5f5f7">
+              <div class="psb" style="flex-shrink:0"><span class="psb-t" style="color:#333">9:41</span><span class="psb-i" style="color:#333">●●● WiFi 🔋</span></div>
+              <div class="phdr">
+                <div class="phdr-btn">‹</div>
+                <span class="phdr-t">Meu Caminho</span>
+                <div style="width:22px"></div>
+              </div>
+              <div class="ppc">
+                <div class="ppc-info">
+                  <div class="ppc-ey">Seu progresso</div>
+                  <div class="ppc-t">0 de 5 etapas<br>concluídas</div>
+                  <div class="ppc-br"><div class="ppc-bar"><div class="ppc-fill" style="width:0%"></div></div><span class="ppc-pct">0%</span></div>
+                </div>
+                <div class="ppc-trophy">🏆</div>
+              </div>
+              <div class="psteps" style="flex:1;overflow:hidden;padding:0 0 4px;display:flex;flex-direction:column;gap:3px">
+                <div class="psc act">
+                  <div class="psr"><div class="psi">🔓</div><div class="psinfo"><div class="pstag a">Etapa 1 — Desbloqueada</div><div class="psname">iGreen Club</div></div><span class="psarr">›</span></div>
+                </div>
+                <div class="psc"><div class="psr"><div class="psi">🔒</div><div class="psinfo"><div class="pstag">Etapa 2 · Bloqueada</div><div class="psname l">Troca de Titularidade</div></div><span class="psarr" style="opacity:.4">›</span></div></div>
+                <div class="psc"><div class="psr"><div class="psi">🔒</div><div class="psinfo"><div class="pstag">Etapa 3 · Bloqueada</div><div class="psname l">Boleto Único</div></div><span class="psarr" style="opacity:.4">›</span></div></div>
+                <div class="psc"><div class="psr"><div class="psi">🔒</div><div class="psinfo"><div class="pstag">Etapa 4 · Bloqueada</div><div class="psname l">Cashback</div></div><span class="psarr" style="opacity:.4">›</span></div></div>
+                <div class="psc"><div class="psr"><div class="psi">🔒</div><div class="psinfo"><div class="pstag">Etapa 5 · Bloqueada</div><div class="psname l">1º Boleto c/ Desconto</div></div><span class="psarr" style="opacity:.4">›</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="slbl">Tela 4 — Etapas</div>
+        </div>
+      </div>
+
+      <div class="col" style="gap:20px">
+        <div>
+          <div class="clbl" style="margin-bottom:8px">Tela 3 — Aceite ativo</div>
+          <div class="info-row">
+            <div class="iitem"><div class="iicon">✅</div><div class="icontent"><div class="ititle">Checkbox marcado</div><div class="idesc">Ao marcar o checkbox, o botão "Aceitar e continuar" muda de <strong>cinza para verde</strong> e fica clicável. É a única ação que desbloqueia o avanço.</div></div></div>
+          </div>
+        </div>
+        <hr class="rule"/>
+        <div>
+          <div class="clbl" style="margin-bottom:8px">Tela 4 — Etapas gamificadas</div>
+          <div class="info-row">
+            <div class="iitem"><div class="iicon">🔓</div><div class="icontent"><div class="ititle">Etapa 1 desbloqueada</div><div class="idesc">Apenas a <strong>Etapa 1 (iGreen Club)</strong> está disponível. O ícone de cadeado aberto indica que o cliente pode acessar.</div></div></div>
+            <div class="iitem"><div class="iicon">🔒</div><div class="icontent"><div class="ititle">Etapas 2–5 bloqueadas</div><div class="idesc">As demais etapas aparecem com cadeado fechado e nome em cinza. O cliente não consegue acessá-las até concluir a etapa anterior.</div></div></div>
+            <div class="iitem"><div class="iicon">🏆</div><div class="icontent"><div class="ititle">Progresso visual</div><div class="idesc">Card verde no topo mostra "0 de 5 etapas concluídas" com barra de progresso. O troféu é exibido ao lado para criar senso de conquista.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf">
+    <span class="pf-left">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right">05</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 6 — TELAS 5 & 6: VÍDEO
+═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pi">
+    <div class="eyebrow">iGreen Club — App</div>
+    <h2 class="ph" style="margin-bottom:24px">Telas 5 & 6 — <span class="g">Player de Vídeo</span></h2>
+    <div class="split">
+
+      <div class="phones" style="align-items:flex-start;flex-shrink:0">
+
+        <!-- TELA 5 — Vídeo parado -->
+        <div class="pw">
+          <div class="phone">
+            <div class="pscreen">
+              <div class="psb"><span class="psb-t">9:41</span><span class="psb-i">●●● WiFi 🔋</span></div>
+              <div class="pmhdr"><span class="pmback">‹ Voltar</span></div>
+              <div class="pbody" style="padding:8px 10px 5px">Vem conhecer todos os benefícios que a iGreen preparou para você.</div>
+              <div class="pvid">
+                <div class="pvt">
+                  <div class="pvt-brand">iGreen Club</div>
+                  <div class="pvplay">▶</div>
+                </div>
+                <div class="pvctrl">
+                  <div class="pvscrub"><div class="pvscrub-fill" style="width:0%"></div></div>
+                  <div style="display:flex;justify-content:space-between"><span class="pvtime">0:00</span><span class="pvtime">2:45</span></div>
+                </div>
+              </div>
+              <div style="margin:4px 10px 5px;background:#f7f7f9;border-radius:9px;padding:7px 9px;border:1px solid #ebebeb">
+                <div style="font-size:8px;color:#e07020;font-family:'Outfit',sans-serif;font-weight:600">⚠ Assista ao vídeo completo para concluir esta etapa</div>
+              </div>
+              <div class="pbtn dis">Concluir etapa</div>
+            </div>
+          </div>
+          <div class="slbl">Tela 5 — Vídeo (bloqueado)</div>
+        </div>
+
+        <!-- TELA 6 — Vídeo concluído -->
+        <div class="pw">
+          <div class="phone">
+            <div class="pscreen">
+              <div class="psb"><span class="psb-t">9:41</span><span class="psb-i">●●● WiFi 🔋</span></div>
+              <div class="pmhdr"><span class="pmback">‹ Voltar</span></div>
+              <div class="pbody" style="padding:8px 10px 5px">Vem conhecer todos os benefícios que a iGreen preparou para você.</div>
+              <div class="pvid">
+                <div class="pvt">
+                  <div class="pvt-brand">iGreen Club</div>
+                  <div class="pvplay" style="background:rgba(57,255,20,.2);border-color:rgba(57,255,20,.4)">⏸</div>
+                </div>
+                <div class="pvctrl">
+                  <div class="pvscrub"><div class="pvscrub-fill" style="width:100%"></div></div>
+                  <div style="display:flex;justify-content:space-between"><span class="pvtime" style="color:#39FF14">2:45</span><span class="pvtime">2:45</span></div>
+                </div>
+              </div>
+              <div style="margin:4px 10px 5px;background:rgba(52,178,51,.08);border-radius:9px;padding:7px 9px;border:1px solid rgba(52,178,51,.2)">
+                <div style="font-size:8px;color:#34B233;font-family:'Outfit',sans-serif;font-weight:600">✓ Vídeo assistido! Clique em Concluir para avançar</div>
+              </div>
+              <div class="pbtn g">Concluir etapa</div>
+            </div>
+          </div>
+          <div class="slbl">Tela 6 — Vídeo (liberado)</div>
+        </div>
+      </div>
+
+      <div class="col" style="gap:20px">
+        <div>
+          <div class="clbl" style="margin-bottom:8px">Tela 5 — Vídeo bloqueado</div>
+          <div class="info-row">
+            <div class="iitem"><div class="iicon">🎬</div><div class="icontent"><div class="ititle">Player iOS com barra de progresso</div><div class="idesc">Cada etapa contém um vídeo explicativo. Ao abrir a etapa, o cliente vê o player com a barra zerada.</div></div></div>
+            <div class="iitem"><div class="iicon">⚠️</div><div class="icontent"><div class="ititle">Aviso e botão bloqueado</div><div class="idesc">Um aviso em laranja informa que é necessário assistir ao vídeo completo. O botão "Concluir etapa" fica <strong>cinza e bloqueado</strong>.</div></div></div>
+          </div>
+        </div>
+        <hr class="rule"/>
+        <div>
+          <div class="clbl" style="margin-bottom:8px">Tela 6 — Vídeo concluído</div>
+          <div class="info-row">
+            <div class="iitem"><div class="iicon">✅</div><div class="icontent"><div class="ititle">Barra 100% verde</div><div class="idesc">Após assistir ao vídeo completo, a barra de progresso fica totalmente verde (#39FF14) e o timer mostra o tempo total.</div></div></div>
+            <div class="iitem"><div class="iicon">🟢</div><div class="icontent"><div class="ititle">Botão "Concluir" liberado</div><div class="idesc">O botão muda automaticamente para verde com sombra. O cliente clica e a etapa é marcada como concluída, desbloqueando a próxima.</div></div></div>
+            <div class="iitem"><div class="iicon">↩️</div><div class="icontent"><div class="ititle">Botão "Voltar"</div><div class="idesc">Se o cliente clicar em "Voltar" após assistir o vídeo, a etapa anterior permanece concluída e a próxima permanece desbloqueada.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf">
+    <span class="pf-left">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right">06</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 7 — TELAS 7 & 8: PROGRESSÃO + CASHBACK
+═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pi">
+    <div class="eyebrow">iGreen Club — App</div>
+    <h2 class="ph" style="margin-bottom:24px">Telas 7 & 8 — <span class="g">Progressão e Cashback</span></h2>
+    <div class="split">
+
+      <div class="phones" style="align-items:flex-start;flex-shrink:0">
+
+        <!-- TELA 7 — Etapa 1 concluída -->
+        <div class="pw">
+          <div class="phone">
+            <div class="pscreen" style="background:#f5f5f7">
+              <div class="psb" style="flex-shrink:0"><span class="psb-t">9:41</span><span class="psb-i">●●● WiFi 🔋</span></div>
+              <div class="phdr">
+                <div class="phdr-btn">‹</div>
+                <span class="phdr-t">Meu Caminho</span>
+                <div style="width:22px"></div>
+              </div>
+              <div class="ppc">
+                <div class="ppc-info">
+                  <div class="ppc-ey">Seu progresso</div>
+                  <div class="ppc-t">1 de 5 etapas<br>concluídas</div>
+                  <div class="ppc-br"><div class="ppc-bar"><div class="ppc-fill" style="width:20%"></div></div><span class="ppc-pct">20%</span></div>
+                </div>
+                <div class="ppc-trophy">🏆</div>
+              </div>
+              <div class="psteps" style="flex:1;overflow:hidden;padding:0 0 4px;display:flex;flex-direction:column;gap:3px">
+                <div class="psc" style="border-left:2.5px solid #34B233">
+                  <div class="psr"><div class="psi" style="color:#34B233">✓</div><div class="psinfo"><div class="pstag d">Etapa 1 — Concluída ✓</div><div class="psname done">iGreen Club</div></div></div>
+                </div>
+                <div class="psc act">
+                  <div class="psr"><div class="psi">🔓</div><div class="psinfo"><div class="pstag a">Etapa 2 — Desbloqueada</div><div class="psname">Troca de Titularidade</div></div><span class="psarr">›</span></div>
+                </div>
+                <div class="psc"><div class="psr"><div class="psi">🔒</div><div class="psinfo"><div class="pstag">Etapa 3 · Bloqueada</div><div class="psname l">Boleto Único</div></div><span class="psarr" style="opacity:.4">›</span></div></div>
+                <div class="psc"><div class="psr"><div class="psi">🔒</div><div class="psinfo"><div class="pstag">Etapa 4 · Bloqueada</div><div class="psname l">Cashback</div></div><span class="psarr" style="opacity:.4">›</span></div></div>
+                <div class="psc"><div class="psr"><div class="psi">🔒</div><div class="psinfo"><div class="pstag">Etapa 5 · Bloqueada</div><div class="psname l">1º Boleto c/ Desconto</div></div><span class="psarr" style="opacity:.4">›</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="slbl">Tela 7 — Progressão</div>
+        </div>
+
+        <!-- TELA 8 — Cashback liberado -->
+        <div class="pw">
+          <div class="phone">
+            <div class="pscreen" style="background:#f5f5f7">
+              <div class="psb" style="background:#f5f5f7;flex-shrink:0"><span class="psb-t">9:41</span><span class="psb-i">●●● WiFi 🔋</span></div>
+              <div class="phdr" style="background:#f5f5f7">
+                <div class="phdr-btn">‹</div>
+                <span class="phdr-t">Meu Caminho</span>
+                <div style="width:22px"></div>
+              </div>
+              <div class="ppc">
+                <div class="ppc-info">
+                  <div class="ppc-ey">Seu progresso</div>
+                  <div class="ppc-t">5 de 5 etapas<br>concluídas 🎉</div>
+                  <div class="ppc-br"><div class="ppc-bar"><div class="ppc-fill" style="width:100%"></div></div><span class="ppc-pct">100%</span></div>
+                </div>
+                <div class="ppc-trophy">🏆</div>
+              </div>
+              <div class="pcashback" style="flex:1;margin:0 10px 8px;border-radius:12px;overflow:hidden">
+                <div class="pcashback-trophy">🎉</div>
+                <div class="pcashback-title">Parabéns! Você completou<br>o Caminho da Sustentabilidade!</div>
+                <div class="pcashback-pct">30%</div>
+                <div class="pcashback-sub">de cashback no<br>seu 1º boleto iGreen</div>
+                <div class="pcashback-note">O desconto será aplicado assim que<br>seu primeiro boleto for emitido.</div>
+              </div>
+            </div>
+          </div>
+          <div class="slbl">Tela 8 — Cashback!</div>
+        </div>
+      </div>
+
+      <div class="col" style="gap:20px">
+        <div>
+          <div class="clbl" style="margin-bottom:8px">Tela 7 — Progressão linear</div>
+          <div class="info-row">
+            <div class="iitem"><div class="iicon">✅</div><div class="icontent"><div class="ititle">Etapa concluída marcada</div><div class="idesc">A Etapa 1 aparece com checkmark verde e nome em verde. Uma borda verde na lateral esquerda reforça o status de concluída.</div></div></div>
+            <div class="iitem"><div class="iicon">🔓</div><div class="icontent"><div class="ititle">Próxima etapa desbloqueada</div><div class="idesc">A Etapa 2 é automaticamente desbloqueada após a conclusão da Etapa 1. O progresso sobe para 20% no card verde.</div></div></div>
+            <div class="iitem"><div class="iicon">🔒</div><div class="icontent"><div class="ititle">Etapas seguintes permanecem bloqueadas</div><div class="idesc">Apenas a próxima etapa é liberada. As demais continuam bloqueadas, mantendo a sequência obrigatória.</div></div></div>
+          </div>
+        </div>
+        <hr class="rule"/>
+        <div>
+          <div class="clbl" style="margin-bottom:8px">Tela 8 — Cashback liberado</div>
+          <div class="info-row">
+            <div class="iitem"><div class="iicon">🎉</div><div class="icontent"><div class="ititle">Tela de celebração</div><div class="idesc">Ao concluir todas as 5 etapas, uma tela especial exibe o prêmio: 30% de cashback, com fundo verde escuro.</div></div></div>
+            <div class="iitem"><div class="iicon">⏳</div><div class="icontent"><div class="ititle">Cashback aguarda o 1º boleto</div><div class="idesc">Uma nota informa que o desconto será aplicado <strong>quando o 1º boleto for emitido</strong> pela distribuidora — não é crédito imediato.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf">
+    <span class="pf-left">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right">07</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 8 — SECTION DIVIDER: BKO
+═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="pi">
+    <div class="sdiv">
+      <div class="sdiv-num" style="color:rgba(40,159,115,0.05)">02</div>
+      <div class="tag-w" style="margin-bottom:8px">Parte 02</div>
+      <h2 class="ph" style="font-size:52px;letter-spacing:-2.5px">BackOffice<br><span class="g">BKO — Pós-Vendas</span></h2>
+      <p class="lead" style="max-width:520px;margin-top:8px">Telas do BackOffice mostrando como o time acompanha o progresso do cliente, confirma etapas, envia convites e gerencia o cashback.</p>
+    </div>
+  </div>
+  <div class="pf">
+    <span class="pf-left">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right">08</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 9 — BKO: PRÉ-ATIVAÇÃO
+═══════════════════════════════════════════ -->
+<div class="page bko">
+  <div class="pi">
+    <div class="eyebrow" style="color:var(--bgreen)">BKO — BackOffice</div>
+    <h2 class="ph" style="margin-bottom:20px">Seção 1 — <span class="g">Pré-Ativação</span></h2>
+    <div class="split" style="gap:36px">
+
+      <!-- BKO MOCK -->
+      <div style="flex:1.3">
+        <div class="bko-mock">
+          <div class="bbc">Início / Clientes Green / <strong style="color:#9198a1">27016</strong> / Pós-Vendas</div>
+          <div class="btabs">
+            <div class="btab">CashBack</div>
+            <div class="btab">Atendimentos</div>
+            <div class="btab">Disparos MSG</div>
+            <div class="btab act">Pós-Vendas</div>
+            <div class="btab">iGreen Club</div>
+          </div>
+          <div class="bbody">
+            <div class="btitle">Pós-Vendas</div>
+            <div class="bsub" style="margin-bottom:14px">José Carlos Ferreira · UC 27016</div>
+
+            <div class="bsec-lbl" style="margin-top:0">Pré-Ativação</div>
+            <div class="betapas">
+              <!-- Pre 1 -->
+              <div class="betapa cur">
+                <div class="berow">
+                  <div class="benum c">1</div>
+                  <div class="beinfo">
+                    <div class="bestep">Pré-Ativação</div>
+                    <div class="bename">Primeiro acesso ao iGreen Club</div>
+                  </div>
+                  <div class="beright">
+                    <div class="bestxt enviada"><div class="bedot" style="background:#c06010"></div>Etapa enviada</div>
+                    <span class="bechev">▼</span>
+                  </div>
+                </div>
+                <div class="bedetail">
+                  <div class="bibar">
+                    <div class="biitem"><span class="bilbl">Disparo</span><span class="bival">27/03/2026 09:00</span></div>
+                    <div class="biitem"><span class="bilbl">Visualizado</span><span class="bival m">Não visualizado</span></div>
+                    <div class="biitem"><span class="bilbl">Protocolo</span><span class="bival m">—</span></div>
+                    <div class="biitem"><span class="bilbl">Canal</span><span class="bival"><span class="bcanal bc-wpp">● WhatsApp</span></span></div>
+                  </div>
+                  <div class="bactions"><button class="bbtn-ok">Confirmar</button></div>
+                </div>
+              </div>
+              <!-- Pre 2 -->
+              <div class="betapa lk">
+                <div class="berow">
+                  <div class="benum l">2</div>
+                  <div class="beinfo">
+                    <div class="bestep">Pré-Ativação</div>
+                    <div class="bename">NPS de contratação</div>
+                  </div>
+                  <div class="beright">
+                    <div class="bestxt"><span class="bechev" style="font-size:8px">🔒</span> Aguardando</div>
+                    <span class="bechev">▼</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPLANATION -->
+      <div class="col" style="gap:18px">
+        <div>
+          <h3 class="sh" style="margin-bottom:12px;color:var(--btext)">O que é a Pré-Ativação?</h3>
+          <p class="body" style="color:rgba(230,237,243,0.7);margin-bottom:16px">São 2 etapas automáticas disparadas pela equipe assim que o cliente é ativado, <strong style="color:#e6edf3">antes</strong> do Caminho da Sustentabilidade começar.</p>
+
+          <div class="info-row">
+            <div class="iitem"><div class="iicon">1️⃣</div><div class="icontent">
+              <div class="ititle" style="color:#e6edf3">Primeiro acesso ao iGreen Club</div>
+              <div class="idesc" style="color:rgba(230,237,243,0.6)">Disparo automático com link de acesso ao app + credenciais provisórias. Confirmado quando o cliente faz login pela primeira vez.</div>
+            </div></div>
+            <div class="iitem"><div class="iicon">2️⃣</div><div class="icontent">
+              <div class="ititle" style="color:#e6edf3">NPS de contratação</div>
+              <div class="idesc" style="color:rgba(230,237,243,0.6)">Pesquisa de satisfação sobre o processo de contratação. Enviada logo após a ativação para capturar a percepção inicial do cliente.</div>
+            </div></div>
+          </div>
+        </div>
+        <div class="callout">
+          <div class="callout-t">Campos de cada etapa</div>
+          <div class="callout-b">Cada etapa da Pré-Ativação exibe ao expandir:<br>
+          <strong>Disparo:</strong> data/hora do envio automático<br>
+          <strong>Visualizado:</strong> confirmação de leitura (WhatsApp)<br>
+          <strong>Protocolo:</strong> link para a conversa no Chatwoot<br>
+          <strong>Canal:</strong> badge indicando WhatsApp ou iGreen Club</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf" style="border-top-color:var(--bborder)">
+    <span class="pf-left" style="color:rgba(230,237,243,0.2)">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right" style="color:rgba(230,237,243,0.2)">09</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 10 — BKO: CAMINHO DA SUSTENTABILIDADE
+═══════════════════════════════════════════ -->
+<div class="page bko">
+  <div class="pi">
+    <div class="eyebrow" style="color:var(--bgreen)">BKO — BackOffice</div>
+    <h2 class="ph" style="margin-bottom:20px">Seção 2 — <span class="g">Caminho da Sustentabilidade</span></h2>
+    <div class="split" style="gap:36px">
+
+      <div style="flex:1.3">
+        <div class="bko-mock">
+          <div class="bbody" style="padding-top:10px">
+            <!-- Hero cashback -->
+            <div class="bhero">
+              <div class="bhero-bar">
+                <div class="bhero-lbl">1 de 5 etapas concluídas</div>
+                <div class="bhero-track"><div class="bhero-fill" style="width:20%"></div></div>
+              </div>
+              <div class="bhero-pct">20%</div>
+            </div>
+
+            <!-- Segment + invite -->
+            <div class="brow">
+              <div class="bseg">
+                <div class="bsegb act">Caminho da Sustentabilidade</div>
+                <div class="bsegb">Jornada da Sustentabilidade</div>
+              </div>
+              <button class="bbtn-invite">📱 Enviar convite iGreen Club</button>
+            </div>
+
+            <div class="bsec-lbl" style="margin-top:4px">Caminho da Sustentabilidade</div>
+            <div class="betapas">
+              <div class="betapa">
+                <div class="berow">
+                  <div class="benum d"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                  <div class="beinfo"><div class="bestep">Etapa 1 de 5</div><div class="bename">iGreen Club</div></div>
+                  <div class="beright"><div class="bestxt done"><div class="bedot" style="background:#289f73"></div>Concluída</div><span class="bechev">▼</span></div>
+                </div>
+              </div>
+              <div class="betapa cur">
+                <div class="berow">
+                  <div class="benum c">2</div>
+                  <div class="beinfo"><div class="bestep">Etapa 2 de 5</div><div class="bename">Troca de Titularidade</div></div>
+                  <div class="beright"><div class="bestxt"><div class="bedot" style="background:#7d8590"></div>Aguardando</div><span class="bechev">▼</span></div>
+                </div>
+              </div>
+              <div class="betapa lk">
+                <div class="berow">
+                  <div class="benum l">🔒</div>
+                  <div class="beinfo"><div class="bestep">Etapa 3 de 5</div><div class="bename">Boleto Único</div></div>
+                  <div class="beright"><div class="bestxt">🔒 Bloqueada</div><span class="bechev">▼</span></div>
+                </div>
+              </div>
+              <div class="betapa lk">
+                <div class="berow">
+                  <div class="benum l">🔒</div>
+                  <div class="beinfo"><div class="bestep">Etapa 4 de 5</div><div class="bename">Cashback</div></div>
+                  <div class="beright"><div class="bestxt">🔒 Bloqueada</div><span class="bechev">▼</span></div>
+                </div>
+              </div>
+              <div class="betapa lk">
+                <div class="berow">
+                  <div class="benum l">🔒</div>
+                  <div class="beinfo"><div class="bestep">Etapa 5 de 5</div><div class="bename">1º Boleto com Desconto</div></div>
+                  <div class="beright"><div class="bestxt">🔒 Bloqueada</div><span class="bechev">▼</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col" style="gap:16px">
+        <div class="info-row">
+          <div class="iitem"><div class="iicon">📊</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Barra de Progresso do Cashback</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">A barra avança conforme as etapas são confirmadas. Exibe o percentual concluído (20%, 40%... até 100%) ao lado do número de etapas.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">✅</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Confirmar Etapa pelo BKO</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">O agente clica em "Confirmar etapa" após verificar que o cliente concluiu. O sistema registra a data/hora de retorno e avança a barra.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">🔒</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Etapas bloqueadas</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">Etapas que ainda dependem da anterior ficam com ícone de cadeado e opacidade reduzida. O botão de confirmar não aparece para etapas bloqueadas.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">📱</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Botão "Enviar convite iGreen Club"</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">Aparece ao lado do seletor de segmento. Permite enviar o link de acesso ao app diretamente quando o cliente ligar ou solicitar.</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf" style="border-top-color:var(--bborder)">
+    <span class="pf-left" style="color:rgba(230,237,243,0.2)">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right" style="color:rgba(230,237,243,0.2)">10</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 11 — BKO: DETALHE DA ETAPA
+═══════════════════════════════════════════ -->
+<div class="page bko">
+  <div class="pi">
+    <div class="eyebrow" style="color:var(--bgreen)">BKO — BackOffice</div>
+    <h2 class="ph" style="margin-bottom:20px">Seção 3 — <span class="g">Detalhes de cada Etapa</span></h2>
+    <div class="split" style="gap:36px">
+
+      <div style="flex:1.3">
+        <div class="bko-mock">
+          <div class="bbody" style="padding-top:10px">
+            <div class="bsec-lbl" style="margin-top:0">Caminho da Sustentabilidade</div>
+            <div class="betapas">
+              <!-- Etapa 1 expandida e concluída -->
+              <div class="betapa">
+                <div class="berow">
+                  <div class="benum d"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                  <div class="beinfo"><div class="bestep">Etapa 1 de 5</div><div class="bename">iGreen Club</div></div>
+                  <div class="beright"><div class="bestxt done"><div class="bedot" style="background:#289f73"></div>Concluída</div><span class="bechev" style="transform:rotate(180deg)">▼</span></div>
+                </div>
+                <div class="bedetail">
+                  <div class="bibar">
+                    <div class="biitem"><span class="bilbl">Disparo</span><span class="bival">10/02/2026 09:14</span></div>
+                    <div class="biitem"><span class="bilbl">Visualizado</span><span class="bival g">✓✓ 10/02 11:32</span></div>
+                    <div class="biitem"><span class="bilbl">Protocolo</span><span class="bival" style="color:#289f73"># 1458905 ↗</span></div>
+                    <div class="biitem"><span class="bilbl">Canal</span><span class="bival"><span class="bcanal bc-wpp">● WhatsApp</span></span></div>
+                  </div>
+                  <div class="bactions"><button class="bbtn-done">✓ Confirmado</button></div>
+                </div>
+              </div>
+              <!-- Etapa 2 expandida via iGreen Club -->
+              <div class="betapa cur">
+                <div class="berow">
+                  <div class="benum c">2</div>
+                  <div class="beinfo"><div class="bestep">Etapa 2 de 5</div><div class="bename">Troca de Titularidade</div></div>
+                  <div class="beright"><div class="bestxt"><div class="bedot" style="background:#7d8590"></div>Aguardando</div><span class="bechev" style="transform:rotate(180deg)">▼</span></div>
+                </div>
+                <div class="bedetail">
+                  <div class="bibar">
+                    <div class="biitem"><span class="bilbl">Disparo</span><span class="bival m">Não disparado</span></div>
+                    <div class="biitem"><span class="bilbl">Visualizado</span><span class="bival m">Não visualizado</span></div>
+                    <div class="biitem"><span class="bilbl">Protocolo</span><span class="bival m">—</span></div>
+                    <div class="biitem"><span class="bilbl">Canal</span><span class="bival"><span class="bcanal bc-igc">● iGreen Club</span></span></div>
+                  </div>
+                  <div class="bactions"><button class="bbtn-ok">Confirmar etapa</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col" style="gap:16px">
+        <h3 class="sh" style="color:#e6edf3;margin-bottom:12px">Os 4 campos de cada etapa</h3>
+        <div class="info-row">
+          <div class="iitem"><div class="iicon">📅</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Disparo</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">Data e hora em que a mensagem foi enviada ao cliente (via WhatsApp/BOT ou quando a etapa foi iniciada no iGreen Club). Exibe "Não disparado" se ainda não foi enviado.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">👁</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Visualizado</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">Confirmação de leitura do WhatsApp (duplo check verde) com data/hora. Quando via iGreen Club, aparece quando o cliente abre a etapa no app.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">🔗</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Protocolo</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">Número do protocolo com link direto para a conversa no <strong style="color:#e6edf3">Chatwoot</strong>. Disponível apenas quando o canal é WhatsApp. Permite abrir o chat com um clique.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">📡</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Canal</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">Badge colorido indicando por qual canal a etapa foi realizada: <span style="color:#25D366;font-weight:700">● WhatsApp</span> (verde claro) ou <span style="color:#289f73;font-weight:700">● iGreen Club</span> (verde escuro). Permite rastrear o canal de preferência do cliente.</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf" style="border-top-color:var(--bborder)">
+    <span class="pf-left" style="color:rgba(230,237,243,0.2)">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right" style="color:rgba(230,237,243,0.2)">11</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 12 — BKO: WHATSAPP VS iGREEN CLUB
+═══════════════════════════════════════════ -->
+<div class="page bko">
+  <div class="pi">
+    <div class="eyebrow" style="color:var(--bgreen)">BKO — BackOffice</div>
+    <h2 class="ph" style="margin-bottom:20px">WhatsApp vs <span class="g">iGreen Club</span></h2>
+
+    <div class="ctable" style="margin-bottom:24px;border-color:var(--bborder)">
+      <div class="crow" style="border-color:var(--bborder);border-bottom-color:var(--bborder)">
+        <div class="cc hdr" style="background:var(--bsurf);color:var(--btext);border-color:var(--bborder)">Característica</div>
+        <div class="cc hdr" style="background:rgba(37,211,102,0.08);color:#25D366;border-color:var(--bborder)">📱 WhatsApp BOT</div>
+        <div class="cc hdr" style="background:rgba(40,159,115,0.08);color:#289f73;border-color:var(--bborder)">🌱 iGreen Club (App)</div>
+      </div>
+      <div class="crow" style="border-color:var(--bborder)">
+        <div class="cc lbl" style="color:var(--bmuted);border-color:var(--bborder)">Como o cliente faz</div>
+        <div class="cc val" style="color:#9198a1;border-color:var(--bborder)">BOT envia mensagem com link. Cliente responde dentro do WhatsApp.</div>
+        <div class="cc val" style="color:#9198a1;border-color:var(--bborder)">Cliente acessa o app e realiza cada etapa diretamente na plataforma.</div>
+      </div>
+      <div class="crow" style="border-color:var(--bborder)">
+        <div class="cc lbl" style="color:var(--bmuted);border-color:var(--bborder)">Data de Disparo</div>
+        <div class="cc vg" style="color:#25D366;border-color:var(--bborder)">Registrada automaticamente quando o BOT envia</div>
+        <div class="cc val" style="color:#9198a1;border-color:var(--bborder)">Sem disparo manual — cliente acessa por conta própria</div>
+      </div>
+      <div class="crow" style="border-color:var(--bborder)">
+        <div class="cc lbl" style="color:var(--bmuted);border-color:var(--bborder)">Protocolo</div>
+        <div class="cc vg" style="color:#25D366;border-color:var(--bborder)">Número de protocolo + link direto para conversa no Chatwoot</div>
+        <div class="cc val" style="color:#9198a1;border-color:var(--bborder)">Sem protocolo Chatwoot (realizado dentro do app)</div>
+      </div>
+      <div class="crow" style="border-color:var(--bborder)">
+        <div class="cc lbl" style="color:var(--bmuted);border-color:var(--bborder)">Visualizado</div>
+        <div class="cc vg" style="color:#25D366;border-color:var(--bborder)">Duplo check verde do WhatsApp com data/hora</div>
+        <div class="cc val" style="color:#9198a1;border-color:var(--bborder)">Registrado quando o cliente abre a etapa no app</div>
+      </div>
+      <div class="crow" style="border-color:var(--bborder)">
+        <div class="cc lbl" style="color:var(--bmuted);border-color:var(--bborder)">Badge no BKO</div>
+        <div class="cc" style="color:#25D366;border-color:var(--bborder);font-size:11px"><span class="bcanal bc-wpp">● WhatsApp</span></div>
+        <div class="cc" style="color:#289f73;border-color:var(--bborder);font-size:11px"><span class="bcanal bc-igc">● iGreen Club</span></div>
+      </div>
+      <div class="crow" style="border-color:var(--bborder)">
+        <div class="cc lbl" style="color:var(--bmuted);border-color:var(--bborder)">Cashback trigger</div>
+        <div class="cc val" style="color:#9198a1;border-color:var(--bborder)">No último passo do BOT, o cliente confirma e o sistema <strong style="color:#e6edf3">linka automaticamente ao BKO</strong> e libera o cashback.</div>
+        <div class="cc val" style="color:#9198a1;border-color:var(--bborder)">Ao concluir a etapa 5 no app, o BKO é atualizado automaticamente.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-t">Liberação do Cashback de 30%</div>
+      <div class="callout-b">Independente do canal (WhatsApp ou iGreen Club), o cashback de 30% <strong>só é efetivamente liberado quando o valor do 1º boleto for gerado</strong> pela distribuidora. Isso garante que o cálculo seja feito sobre o valor real da conta de energia do cliente — não há crédito antecipado.</div>
+    </div>
+  </div>
+  <div class="pf" style="border-top-color:var(--bborder)">
+    <span class="pf-left" style="color:rgba(230,237,243,0.2)">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right" style="color:rgba(230,237,243,0.2)">12</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 13 — BKO: ENVIAR CONVITE iGREEN CLUB
+═══════════════════════════════════════════ -->
+<div class="page bko">
+  <div class="pi">
+    <div class="eyebrow" style="color:var(--bgreen)">BKO — BackOffice</div>
+    <h2 class="ph" style="margin-bottom:20px">Botão — <span class="g">Enviar Convite iGreen Club</span></h2>
+    <div class="split" style="gap:36px">
+
+      <div style="flex:1.2">
+        <!-- BKO with segment row highlighted -->
+        <div class="bko-mock" style="margin-bottom:16px">
+          <div class="bbody" style="padding:12px 14px">
+            <div class="brow">
+              <div class="bseg">
+                <div class="bsegb act">Caminho da Sustentabilidade</div>
+                <div class="bsegb">Jornada da Sustentabilidade</div>
+              </div>
+              <button class="bbtn-invite" style="background:rgba(40,159,115,0.08);font-weight:600">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.58a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Enviar convite iGreen Club
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal convite -->
+        <div style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--bmuted);margin-bottom:8px">Modal exibido ao clicar no botão:</div>
+        <div class="bmodal">
+          <div class="bmodal-t">Enviar convite — iGreen Club</div>
+          <div class="bmodal-sub">A mensagem abaixo será enviada via WhatsApp para <strong style="color:#e6edf3">José Carlos Ferreira</strong>.</div>
+          <div class="bmodal-phone">
+            <span style="font-size:11px">📱</span>
+            <span class="bmodal-plbl">Celular</span>
+            <span class="bmodal-pval">(11) 99999-0000</span>
+            <span class="bmodal-edit">✏ Editar</span>
+          </div>
+          <div class="bmodal-prev">Chegou o seu acesso ao iGreen Club!
+
+Para entrar no app pela primeira vez:
+📲 Acesse: igreenenergy.com.br/app/greenclub
+Clique em Primeiro Acesso
+CPF: 000.000.000-00
+Senha provisória: #%!7@a
+Crie sua nova senha.
+Pronto! Aproveite o Green Club 🌱</div>
+          <div class="bmodal-footer">
+            <button class="bmodal-cancel">Cancelar</button>
+            <button class="bmodal-send">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polygon points="22 2 15 22 11 13 2 9 22 2" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></svg>
+              Enviar mensagem
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col" style="gap:16px">
+        <h3 class="sh" style="color:#e6edf3;margin-bottom:12px">Como funciona</h3>
+        <div class="info-row">
+          <div class="iitem"><div class="iicon">📞</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Quando usar</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">Quando o cliente ligar para o suporte e pedir acesso ao iGreen Club, o agente clica no botão sem precisar digitar nada.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">🔍</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Celular pré-carregado</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">O modal abre com o número de celular cadastrado no BKO. Se o cliente tiver outro número, o agente pode <strong style="color:#e6edf3">editar diretamente no modal</strong> antes de enviar.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">💬</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Mensagem pré-formatada</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">A mensagem com o link de acesso, CPF e senha provisória é gerada automaticamente — sem risco de erro humano no envio das credenciais.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">✅</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Confirmação de envio</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">Após clicar em "Enviar mensagem", o modal exibe uma confirmação de sucesso e o botão no BKO muda para "Convite enviado".</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf" style="border-top-color:var(--bborder)">
+    <span class="pf-left" style="color:rgba(230,237,243,0.2)">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right" style="color:rgba(230,237,243,0.2)">13</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 14 — BKO: ACOMPANHAMENTO
+═══════════════════════════════════════════ -->
+<div class="page bko">
+  <div class="pi">
+    <div class="eyebrow" style="color:var(--bgreen)">BKO — BackOffice</div>
+    <h2 class="ph" style="margin-bottom:20px">Seção 4 — <span class="g">Acompanhamento</span></h2>
+    <div class="split" style="gap:36px">
+
+      <div style="flex:1.3">
+        <div class="bko-mock">
+          <div class="bbody" style="padding-top:10px">
+            <div class="bsec-lbl" style="margin-top:0">Acompanhamento</div>
+            <div class="betapas">
+              <div class="betapa cur">
+                <div class="berow">
+                  <div class="benum c">1</div>
+                  <div class="beinfo"><div class="bestep">Acompanhamento</div><div class="bename">2° Boleto iGreen</div></div>
+                  <div class="beright"><div class="bestxt enviada"><div class="bedot" style="background:#c06010"></div>Enviada</div><span class="bechev" style="transform:rotate(180deg)">▼</span></div>
+                </div>
+                <div class="bedetail">
+                  <div class="bibar">
+                    <div class="biitem"><span class="bilbl">Disparo</span><span class="bival">27/03/2026 09:00</span></div>
+                    <div class="biitem"><span class="bilbl">Visualizado</span><span class="bival m">Não visualizado</span></div>
+                    <div class="biitem"><span class="bilbl">Protocolo</span><span class="bival m">—</span></div>
+                    <div class="biitem"><span class="bilbl">Canal</span><span class="bival"><span class="bcanal bc-wpp">● WhatsApp</span></span></div>
+                  </div>
+                  <div class="bactions"><button class="bbtn-ok">Confirmar</button></div>
+                </div>
+              </div>
+              <div class="betapa lk">
+                <div class="berow">
+                  <div class="benum l">2</div>
+                  <div class="beinfo"><div class="bestep">Acompanhamento</div><div class="bename">NPS</div></div>
+                  <div class="beright"><div class="bestxt">🔒 Aguardando</div><span class="bechev">▼</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bsec-lbl">Jornada da Sustentabilidade — Status do Cliente</div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bsurf);border:1px solid var(--bborder);border-radius:7px">
+                <div style="width:8px;height:8px;border-radius:50%;background:#289f73;flex-shrink:0"></div>
+                <span style="font-size:12px;font-weight:500;color:#289f73">Ativo</span>
+                <span style="font-size:10px;color:var(--bmuted);flex:1">Cliente ativo e recebendo desconto</span>
+                <span style="font-size:10px;background:rgba(40,159,115,.12);color:#289f73;border:1px solid rgba(40,159,115,.35);padding:2px 8px;border-radius:4px;font-weight:700">STATUS ATUAL</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bsurf);border:1px solid var(--bborder);border-radius:7px;opacity:.55">
+                <div style="width:8px;height:8px;border-radius:50%;background:#a08000;flex-shrink:0"></div>
+                <span style="font-size:12px;font-weight:500;color:var(--bmuted)">Suspenso</span>
+                <span style="font-size:10px;color:var(--bmuted);flex:1">Conta temporariamente suspensa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col" style="gap:16px">
+        <div class="info-row">
+          <div class="iitem"><div class="iicon">📄</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">2° Boleto iGreen</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">Disparado automaticamente após a geração do segundo boleto. Garante que o cliente recebeu e tem acesso ao 2º boleto iGreen, reforçando a fidelização.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">⭐</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">NPS</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">Pesquisa de satisfação pós-jornada. Enviada após o cliente receber o primeiro boleto com desconto para medir a experiência completa de onboarding.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">📊</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Jornada da Sustentabilidade</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">Aba que mostra o status atual do cliente na distribuidora: Ativo, Suspenso, Em Ativação, Cancelado, etc. Permite visualizar e atualizar o status diretamente no BKO.</div>
+          </div></div>
+          <div class="iitem"><div class="iicon">🔗</div><div class="icontent">
+            <div class="ititle" style="color:#e6edf3">Integração Chatwoot</div>
+            <div class="idesc" style="color:rgba(230,237,243,0.6)">O campo Protocolo em todas as etapas tem link direto para o <strong style="color:#e6edf3">Chatwoot</strong>, permitindo abrir a conversa com o cliente com um clique, sem sair do BKO.</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf" style="border-top-color:var(--bborder)">
+    <span class="pf-left" style="color:rgba(230,237,243,0.2)">Caminho da Sustentabilidade · POC</span>
+    <span class="pf-right" style="color:rgba(230,237,243,0.2)">14</span>
+  </div>
+</div>
+
+
+
+</body>
+</html>
